@@ -1,24 +1,59 @@
-import { divisions } from '@/lib/divisions';
-
-const team = [
-  { name: 'Srushti Pawar', detail: 'MBBS – Terna Medical College, Navi Mumbai', achievement: 'NTSE Cracked', image: '/assets/srushti-pawar.jpg' },
-  { name: 'Kratika Kasera', detail: 'MBBS – Chirayu Medical College, Bhopal', achievement: '', image: '/assets/kritika-kasera.jpg' },
-  { name: 'Amritendu Dwivedi', detail: 'NEET 2024 (Q)', achievement: 'UPCATET Rank 82 | DUVASU Rank 07 | Civil Services (In Focus)', image: '/assets/amritendu-dwivedi.jpg' },
-  { name: 'Arpit Singhal', detail: 'MBBS Intern – BSAMCH, Delhi', achievement: 'NEET 2021 | JEE Mains & Advance 2021', image: '/assets/arpit-singhal.jpg' },
-  { name: 'Aditya Vikram', detail: 'Govt. Servant', achievement: 'Income Tax Dept.', image: '/assets/aditya-vikram.jpg' },
-  { name: 'Ratnakar Mishra', detail: 'MBBS – GSVM, Kanpur', achievement: 'NEET – 686', image: '/assets/ratnakar-mishra.jpg' },
-  { name: 'Uttkarsh Verma', detail: 'CLAT 2021 – Lucknow', achievement: 'Civil Services Preparation – Prayagraj', image: '/assets/uttkarsh-verma.jpg' },
-];
+import Link from "next/link";
 
 export default function Home() {
-  return <main>
-    <header className="topbar"><a className="brand" href="#home"><img src="/assets/crest-brilzo.jpg" alt="Original BRILZO crest"/>BRILZO<span>.</span></a><nav><a href="#divisions">Divisions</a><a href="#platform">Platform</a><a href="#team">Our team</a><a href="#payment">Payment</a></nav><a className="login" href="#student">Student portal <span>↗</span></a></header>
-    <section className="hero" id="home"><div className="eyebrow">LEARN · PREPARE · EXCEL</div><h1>Make your next<br/><em>selection certain.</em></h1><p>One focused learning platform for competitive examinations, built around structured courses, meaningful practice and measurable progress.</p><div className="heroActions"><a className="primary" href="#divisions">Explore programmes <span>→</span></a><a className="secondary" href="#platform">Explore the platform</a></div><div className="heroNote">FOUR DIVISIONS. ONE LEARNING DESTINATION.</div></section>
-    <section className="section" id="divisions"><div className="sectionHead"><div><div className="eyebrow dark">OUR ACADEMIC DIVISIONS</div><h2>Choose your direction.</h2></div><p>Dedicated academic pathways with a shared student experience.</p></div><div className="cards">{divisions.map((d,i)=><article className="division" key={d.slug}><div className="cardTop"><span className="symbol">{d.icon}</span><span className="index">0{i+1}</span></div><h3>{d.name}</h3><p>{d.description}</p><div className="examList">{d.exams.map(e=><span key={e}>{e}</span>)}</div><a href="#student" className="cardLink">Explore division <span>↗</span></a></article>)}</div></section>
-    <section className="platform" id="platform"><div className="eyebrow">BUILT FOR CONSISTENT PROGRESS</div><h2>Everything you need.<br/><em>In one place.</em></h2><div className="features"><div><b>01 / Learn</b><span>Structured lessons, notes and resources.</span></div><div><b>02 / Practise</b><span>Topic-wise questions and timed mock tests.</span></div><div><b>03 / Measure</b><span>Accuracy, strengths and areas to improve.</span></div><div><b>04 / Improve</b><span>Revision pathways and performance review.</span></div></div></section>
-    <section className="section teamSection" id="team"><div className="sectionHead"><div><div className="eyebrow">MEET THE PEOPLE BEHIND BRILZO</div><h2>Our team.</h2></div><p>Team photographs and profile details are included from the supplied BRILZO materials.</p></div><div className="teamGrid">{team.map(person=><article className="teamCard" key={person.name}><img src={person.image} alt={person.name}/><div className="teamInfo"><h3>{person.name}</h3><p>{person.detail}</p>{person.achievement && <p className="achievement">{person.achievement}</p>}</div></article>)}</div></section>
-    <section className="section about" id="about"><div><div className="eyebrow dark">THE BRILZO APPROACH</div><h2>Clarity in preparation.<br/>Confidence in performance.</h2></div><p>BRILZO brings academic content, practice and progress tracking together. Course content and exam resources should be reviewed and labelled by source before publication.</p></section>
-    <section className="paymentSection" id="payment"><div><div className="eyebrow dark">PAYMENT ASSET</div><h2>BRILZO payment QR</h2><p>This is the QR image supplied with the project. Before accepting payments, independently verify the recipient, payment flow and refund process. Scanning this image does not activate course access in this starter build.</p></div><img src="/assets/payment-qr.png" alt="Payment QR supplied by BRILZO"/></section>
-    <footer id="student"><div className="brand"><img src="/assets/crest-brilzo.jpg" alt=""/>BRILZO<span>.</span></div><p>Selection Is Not Luck, It's Brilzo</p><small>© {new Date().getFullYear()} BRILZO. Learn · Prepare · Excel.</small></footer>
-  </main>;
+  return (
+    <div style={{ fontFamily: "sans-serif", background: "#FFF8E7", minHeight: "100vh" }}>
+      {/* Header */}
+      <div style={{ display: "flex", justifyContent: "space-between", padding: "20px", alignItems: "center" }}>
+        <h1 style={{ fontWeight: "800", fontSize: "28px" }}>BRILZO</h1>
+        <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
+          <Link href="/courses" style={{ textDecoration: "none", color: "black", fontWeight: "600" }}>Courses</Link>
+          <Link href="/courses" style={{ background: "black", color: "white", padding: "10px 18px", borderRadius: "25px", textDecoration: "none", fontWeight: "700" }}>Join Now</Link>
+        </div>
+      </div>
+
+      {/* Hero */}
+      <div style={{ textAlign: "center", padding: "60px 20px" }}>
+        <div style={{ background: "white", display: "inline-block", padding: "8px 16px", borderRadius: "20px", fontSize: "14px" }}>⭐ 100% HINDI • LIVE • BEGINNER FRIENDLY</div>
+        <h1 style={{ fontSize: "48px", fontWeight: "900", lineHeight: "1.1", marginTop: "20px" }}>
+          Seekho. Banao.<br />Kamao.
+        </h1>
+        <p style={{ fontSize: "18px", color: "#555", maxWidth: "600px", margin: "20px auto" }}>
+          Ab mehnat ka sahi daam milega. Practical skills seekho - Hindi me, live, aur apna kaam shuru karo.
+        </p>
+        <div style={{ display: "flex", gap: "15px", justifyContent: "center", flexWrap: "wrap" }}>
+          <Link href="/courses" style={{ background: "#FFC107", color: "black", padding: "15px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "800", fontSize: "18px" }}>
+            Explore programmes →
+          </Link>
+          <Link href="/courses" style={{ background: "white", color: "black", padding: "15px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "700", border: "1px solid #ddd" }}>
+            View Courses
+          </Link>
+        </div>
+        <p style={{ marginTop: "20px", color: "#666" }}>✓ 2,400+ Students &nbsp; ✓ 4.8 Rating &nbsp; ✓ 100% Hindi</p>
+      </div>
+
+      {/* Courses Preview */}
+      <div style={{ padding: "20px", maxWidth: "900px", margin: "0 auto" }}>
+        <h2 style={{ textAlign: "center", fontSize: "28px", fontWeight: "800" }}>Popular Courses</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "15px", marginTop: "20px" }}>
+          <div style={{ background: "white", padding: "20px", borderRadius: "15px" }}>
+            <h3>🎨 Graphic Design</h3>
+            <p>Canva + Photoshop - ₹999</p>
+            <Link href="/courses" style={{ color: "blue", fontWeight: "700" }}>View Course →</Link>
+          </div>
+          <div style={{ background: "white", padding: "20px", borderRadius: "15px" }}>
+            <h3>💻 Computer Course</h3>
+            <p>Basic to Advanced - ₹1,499</p>
+            <Link href="/courses" style={{ color: "blue", fontWeight: "700" }}>View Course →</Link>
+          </div>
+        </div>
+        <div style={{ textAlign: "center", marginTop: "30px" }}>
+          <Link href="/courses" style={{ background: "black", color: "white", padding: "15px 30px", borderRadius: "30px", textDecoration: "none", fontWeight: "800" }}>
+            Sabhi Courses Dekho →
+          </Link>
+        </div>
+      </div>
+      <p style={{ textAlign: "center", padding: "30px", color: "#888" }}>© 2026 BRILZO</p>
+    </div>
+  );
 }
