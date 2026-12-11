@@ -1,13 +1,13 @@
 import { divisions } from '@/lib/divisions';
 
 const team = [
-  { name: 'Srushti Pawar', detail: 'MBBS – Terna Medical College, Navi Mumbai', achievement: 'NTSE Cracked', image: '/assets/team/srushti-pawar.jpg' },
-  { name: 'Kratika Kasera', detail: 'MBBS – Chirayu Medical College, Bhopal', achievement: '', image: '/assets/team/kritika-kasera.jpg' },
-  { name: 'Arpit Singhal', detail: 'MBBS Intern – BSAMCH, Delhi', achievement: 'NEET 2021 | JEE Mains & Advance 2021', image: '/assets/team/arpit-singhal.jpg' },
-  { name: 'Amritendu Dwivedi', detail: 'NEET 2024 (Q)', achievement: 'UPCATET Rank 82 | DUVASU Rank 07 | Civil Services (In Focus)', image: '/assets/team/amritendu-dwivedi.jpg' },
-  { name: 'Ratnakar Mishra', detail: 'MBBS – GSVM, Kanpur', achievement: 'NEET – 686', image: '/assets/team/ratnakar-mishra.jpg' },
-  { name: 'Aditya Vikram', detail: 'Govt. Servant', achievement: 'Income Tax Dept.', image: '/assets/team/aditya-vikram.jpg' },
-  { name: 'Uttkarsh Verma', detail: 'CLAT 2021 – Lucknow', achievement: 'Civil Services Preparation – Prayagraj', image: '/assets/team/uttkarsh-verma.jpg' },
+  { name: 'Srushti Pawar', detail: 'MBBS – Terna Medical College, Navi Mumbai', achievement: 'NTSE Cracked', image: '/assets/srushti-pawar.jpg' },
+  { name: 'Kratika Kasera', detail: 'MBBS – Chirayu Medical College, Bhopal', achievement: '', image: '/assets/kritika-kasera.jpg' },
+  { name: 'Amritendu Dwivedi', detail: 'NEET 2024 (Q)', achievement: 'UPCATET Rank 82 | DUVASU Rank 07 | Civil Services (In Focus)', image: '/assets/amritendu-dwivedi.jpg' },
+  { name: 'Arpit Singhal', detail: 'MBBS Intern – BSAMCH, Delhi', achievement: 'NEET 2021 | JEE Mains & Advance 2021', image: '/assets/arpit-singhal.jpg' },
+  { name: 'Aditya Vikram', detail: 'Govt. Servant', achievement: 'Income Tax Dept.', image: '/assets/aditya-vikram.jpg' },
+  { name: 'Ratnakar Mishra', detail: 'MBBS – GSVM, Kanpur', achievement: 'NEET – 686', image: '/assets/ratnakar-mishra.jpg' },
+  { name: 'Uttkarsh Verma', detail: 'CLAT 2021 – Lucknow', achievement: 'Civil Services Preparation – Prayagraj', image: '/assets/uttkarsh-verma.jpg' },
 ];
 
 export default function Home() {
