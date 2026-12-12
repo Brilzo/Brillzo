@@ -1,4 +1,4 @@
-''use client';
+'use client';
 import { useState } from 'react';
 
 export default function Courses() {
@@ -15,5 +15,4 @@ export default function Courses() {
 
   const courses = ['NEET', 'CLAT', 'Govt Exam', '4th Division'];
 
-  return <main style={{padding:40, textAlign:'center'}}><h1>BRILZO Courses</h1><p>Apni Gmail dalo, apna course kholo</p><input placeholder="Apni Gmail dalo" value={gmail} onChange={e=>setGmail(e.target.value)} style={{padding:12, width:'300px'}} /><br/><button onClick={checkAccess} style={{padding:'12px 30px', background:'#000', color:'#fff', marginTop:10}}>Course Dekho</button>{checked && <div style={{marginTop:30}}>{myCourse ? <p>✅ Tumko <b>{myCourse}</b> ka access mila hai</p> : <p>❌ Is Gmail ko abhi access nahi mila hai. Payment karke apni Gmail bhejo.</p>}<div style={{display:'flex', gap:15, justifyContent:'center', marginTop:20}}>{courses.map(c=><div key={c} style={{border:'1px solid #ccc', padding:20, borderRadius:10, opacity: myCourse===c ? 1 : 0.4}}><h3>{c}</h3><p>{myCourse===c ? '🔓 OPEN - Andar jao' : '🔒 LOCK'}</p></div>)}</div></div>}</main>;
-}
+  return <main style={{padding:40, textAlign:'center', minHeight:'100vh', backgroundImage:"url('/crest.png')", backgroundSize:'500px', backgroundPosition:'center', backgroundRepeat:'no-repeat', backgroundAttachment:'fixed'}}><div style={{background:'rgba(255,255,255,0.85)', padding:30, borderRadius:15, maxWidth:800, margin:'0 auto'}}><h1>BRILZO Courses</h1><p>Enter your Gmail to access your course</p><input placeholder="Enter your Gmail" value={gmail} onChange={e=>setGmail(e.target.value)} style={{padding:12, width:'300px'}} /><br/><button onClick={checkAccess} style={{padding:'12px 30px', background:'#000', color:'#fff', marginTop:10}}>View Course</button>{checked && <div style={{marginTop:30}}>{myCourse ? <p>✅ You have access to <b>{myCourse}</b></p> : 
